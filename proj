@@ -1,0 +1,1371 @@
+Below are **simple Jenkins Pipeline (Declarative) scripts** for each **Experiment and Version**.
+These follow your tasks exactly and use **GitHub checkout + BAT commands**, which works on **Windows Jenkins agents**.
+
+You just need to replace:
+
+```
+https://github.com/your-username/your-repo.git
+```
+
+with your **actual GitHub repository URL**.
+
+---
+
+# Experiment 1: Basic Pipeline with Parameter and BAT Command
+
+## Version 1
+
+```groovy
+pipeline {
+    agent any
+
+    parameters {
+        string(name: 'MESSAGE', defaultValue: 'Hello Jenkins', description: 'Enter message')
+    }
+
+    stages {
+
+        stage('Checkout Code') {
+            steps {
+                git 'https://github.com/your-username/your-repo.git'
+            }
+        }
+
+        stage('Print Parameter') {
+            steps {
+                echo "Message: ${params.MESSAGE}"
+            }
+        }
+
+        stage('BAT Command') {
+            steps {
+                bat 'echo Hello from Jenkins'
+            }
+        }
+    }
+}
+```
+
+---
+
+## Version 2
+
+```groovy
+pipeline {
+    agent any
+
+    parameters {
+        string(name: 'MESSAGE', defaultValue: 'Hello Again', description: 'Enter message')
+    }
+
+    stages {
+
+        stage('Checkout Updated Code') {
+            steps {
+                git 'https://github.com/your-username/your-repo.git'
+            }
+        }
+
+        stage('Display Date') {
+            steps {
+                bat 'date /t'
+            }
+        }
+
+        stage('Print Parameter Again') {
+            steps {
+                echo "Message: ${params.MESSAGE}"
+            }
+        }
+    }
+}
+```
+
+---
+
+## Version 3
+
+```groovy
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout Latest Commit') {
+            steps {
+                git 'https://github.com/your-username/your-repo.git'
+            }
+        }
+
+        stage('Create File') {
+            steps {
+                bat 'echo Jenkins Output > output.txt'
+            }
+        }
+
+        stage('Display File Content') {
+            steps {
+                bat 'type output.txt'
+            }
+        }
+    }
+}
+```
+
+---
+
+## Version 4
+
+```groovy
+pipeline {
+    agent any
+
+    parameters {
+        string(name: 'USERNAME', defaultValue: '', description: 'Enter Username')
+    }
+
+    stages {
+
+        stage('Checkout Code') {
+            steps {
+                git 'https://github.com/your-username/your-repo.git'
+            }
+        }
+
+        stage('Create User File') {
+            steps {
+                bat "echo ${params.USERNAME} > user.txt"
+            }
+        }
+    }
+}
+```
+
+---
+
+# Experiment 2: Boolean and Choice Parameters
+
+## Version 1
+
+```groovy
+pipeline {
+    agent any
+
+    parameters {
+        booleanParam(name: 'RUN_TEST', defaultValue: true, description: 'Run Test?')
+    }
+
+    stages {
+
+        stage('Checkout Code') {
+            steps {
+                git 'https://github.com/your-username/your-repo.git'
+            }
+        }
+
+        stage('Run Test') {
+            when {
+                expression { params.RUN_TEST == true }
+            }
+            steps {
+                bat 'echo Running Test'
+            }
+        }
+    }
+}
+```
+
+---
+
+## Version 2
+
+```groovy
+pipeline {
+    agent any
+
+    parameters {
+        choice(name: 'ENVIRONMENT', choices: ['DEV', 'TEST', 'PROD'], description: 'Select Environment')
+    }
+
+    stages {
+
+        stage('Checkout Code') {
+            steps {
+                git 'https://github.com/your-username/your-repo.git'
+            }
+        }
+
+        stage('Print Environment') {
+            steps {
+                echo "Selected Environment: ${params.ENVIRONMENT}"
+            }
+        }
+    }
+}
+```
+
+---
+
+## Version 3
+
+```groovy
+pipeline {
+    agent any
+
+    parameters {
+        string(name: 'BUILD_NAME', defaultValue: 'Build1', description: 'Enter Build Name')
+    }
+
+    stages {
+
+        stage('Checkout Code') {
+            steps {
+                git 'https://github.com/your-username/your-repo.git'
+            }
+        }
+
+        stage('Create File') {
+            steps {
+                bat "echo ${params.BUILD_NAME} > build.txt"
+            }
+        }
+    }
+}
+```
+
+---
+
+## Version 4
+
+```groovy
+pipeline {
+    agent any
+
+    parameters {
+        string(name: 'NAME', defaultValue: 'User', description: 'Enter Name')
+        booleanParam(name: 'RUN_TEST', defaultValue: true)
+        choice(name: 'ENV', choices: ['DEV','TEST','PROD'])
+    }
+
+    stages {
+
+        stage('Checkout Code') {
+            steps {
+                git 'https://github.com/your-username/your-repo.git'
+            }
+        }
+
+        stage('Workspace Path') {
+            steps {
+                echo "Workspace Path: ${env.WORKSPACE}"
+            }
+        }
+
+        stage('Print Parameters') {
+            steps {
+                echo "Name: ${params.NAME}"
+                echo "Run Test: ${params.RUN_TEST}"
+                echo "Environment: ${params.ENV}"
+            }
+        }
+    }
+}
+```
+
+---
+
+# Experiment 3: Simple Build Simulation
+
+## Version 1
+
+```groovy
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout Code') {
+            steps {
+                git 'https://github.com/your-username/your-repo.git'
+            }
+        }
+
+        stage('Compile') {
+            steps {
+                bat 'echo Compiling...'
+            }
+        }
+
+        stage('Build Success') {
+            steps {
+                bat 'echo Build Successful'
+            }
+        }
+    }
+}
+```
+
+---
+
+## Version 2
+
+```groovy
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout Code') {
+            steps {
+                git 'https://github.com/your-username/your-repo.git'
+            }
+        }
+
+        stage('Create Build Folder') {
+            steps {
+                bat 'mkdir build'
+            }
+        }
+
+        stage('Copy Files') {
+            steps {
+                bat 'copy * build'
+            }
+        }
+    }
+}
+```
+
+---
+
+## Version 3
+
+```groovy
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout Code') {
+            steps {
+                git 'https://github.com/your-username/your-repo.git'
+            }
+        }
+
+        stage('List Files') {
+            steps {
+                bat 'dir'
+            }
+        }
+
+        stage('Timestamp') {
+            steps {
+                echo "Build Time: ${new Date()}"
+            }
+        }
+    }
+}
+```
+
+---
+
+## Version 4
+
+```groovy
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout Code') {
+            steps {
+                git 'https://github.com/your-username/your-repo.git'
+            }
+        }
+
+        stage('Create Artifact') {
+            steps {
+                bat 'echo Artifact File > artifact.txt'
+            }
+        }
+
+        stage('Archive Artifact') {
+            steps {
+                archiveArtifacts artifacts: 'artifact.txt'
+            }
+        }
+    }
+}
+```
+
+---
+
+# Experiment 4: Manual Input and Approval
+
+## Version 1
+
+```groovy
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                git 'https://github.com/your-username/your-repo.git'
+            }
+        }
+
+        stage('Approval') {
+            steps {
+                input message: 'Proceed with Build?'
+            }
+        }
+
+        stage('Confirmation') {
+            steps {
+                echo 'Build Approved'
+            }
+        }
+    }
+}
+```
+
+---
+
+## Version 2
+
+```groovy
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                git 'https://github.com/your-username/your-repo.git'
+            }
+        }
+
+        stage('User Input') {
+            steps {
+                script {
+                    def user = input message: 'Approve Build?', parameters: [string(name:'USER')]
+                    echo "Approved by ${user}"
+                }
+            }
+        }
+
+        stage('BAT Confirmation') {
+            steps {
+                bat 'echo Approval Received'
+            }
+        }
+    }
+}
+```
+
+---
+
+# Experiment 5: File Handling Operations
+
+## Version 1
+
+```groovy
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                git 'https://github.com/your-username/your-repo.git'
+            }
+        }
+
+        stage('Create File') {
+            steps {
+                bat 'echo Sample Data > sample.txt'
+            }
+        }
+
+        stage('Display Content') {
+            steps {
+                bat 'type sample.txt'
+            }
+        }
+    }
+}
+```
+
+---
+
+## Version 2
+
+```groovy
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                git 'https://github.com/your-username/your-repo.git'
+            }
+        }
+
+        stage('Append Data') {
+            steps {
+                bat 'echo New Line >> sample.txt'
+            }
+        }
+
+        stage('Count Lines') {
+            steps {
+                bat 'find /c /v "" sample.txt'
+            }
+        }
+    }
+}
+```
+
+---
+
+## Version 3
+
+```groovy
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                git 'https://github.com/your-username/your-repo.git'
+            }
+        }
+
+        stage('Rename File') {
+            steps {
+                bat 'rename sample.txt newfile.txt'
+            }
+        }
+
+        stage('List Files') {
+            steps {
+                bat 'dir'
+            }
+        }
+    }
+}
+```
+
+---
+
+## Version 4
+
+```groovy
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                git 'https://github.com/your-username/your-repo.git'
+            }
+        }
+
+        stage('Delete File') {
+            steps {
+                bat 'del newfile.txt'
+            }
+        }
+
+        stage('Confirm Deletion') {
+            steps {
+                bat 'dir'
+            }
+        }
+    }
+}
+```
+
+---
+
+# Experiment 6: Environment Variables
+
+## Version 1
+
+```groovy
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                git 'https://github.com/your-username/your-repo.git'
+            }
+        }
+
+        stage('Print Environment Variables') {
+            steps {
+                bat 'set'
+            }
+        }
+
+        stage('Custom Message') {
+            steps {
+                echo 'Jenkins Environment Displayed'
+            }
+        }
+    }
+}
+```
+
+---
+
+## Version 2
+
+```groovy
+pipeline {
+    agent any
+
+    environment {
+        APP_NAME = "JenkinsDemo"
+    }
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                git 'https://github.com/your-username/your-repo.git'
+            }
+        }
+
+        stage('Print Variable') {
+            steps {
+                bat 'echo %APP_NAME%'
+            }
+        }
+    }
+}
+```
+
+---
+
+## Version 3
+
+```groovy
+pipeline {
+    agent any
+
+    parameters {
+        string(name: 'VERSION', defaultValue: '1.0')
+    }
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                git 'https://github.com/your-username/your-repo.git'
+            }
+        }
+
+        stage('Create Version File') {
+            steps {
+                bat "echo ${params.VERSION} > version.txt"
+            }
+        }
+    }
+}
+```
+
+---
+
+## Version 4
+
+```groovy
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                git 'https://github.com/your-username/your-repo.git'
+            }
+        }
+
+        stage('Print Commit ID') {
+            steps {
+                bat 'git rev-parse HEAD'
+            }
+        }
+
+        stage('Build Result') {
+            steps {
+                echo "Build Completed Successfully"
+            }
+        }
+    }
+}
+```
+
+---
+
+✅ If you want, I can also give:
+
+* **Complete Jenkins Lab Record (Aim, Procedure, Output, Conclusion)**
+* **GitHub repo setup + Jenkins configuration steps**
+* **Viva questions for these experiments** (very useful for M.Tech lab exams).
+
+Below are **Jenkins Declarative Pipeline scripts for Experiments 7–11 (all versions)**.
+Replace the GitHub link with your repository:
+
+```
+https://github.com/your-username/your-repo.git
+```
+
+These scripts assume **Windows Jenkins agent** (so they use `bat` commands).
+
+---
+
+# Experiment 7: Workspace Information and Logging
+
+## Version 1
+
+```groovy
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout Code') {
+            steps {
+                git 'https://github.com/your-username/your-repo.git'
+            }
+        }
+
+        stage('Display Workspace Path') {
+            steps {
+                bat 'echo Workspace Path: %WORKSPACE%'
+            }
+        }
+
+        stage('Start Message') {
+            steps {
+                echo "Pipeline execution has started"
+            }
+        }
+    }
+}
+```
+
+---
+
+## Version 2
+
+```groovy
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout Updated Code') {
+            steps {
+                git 'https://github.com/your-username/your-repo.git'
+            }
+        }
+
+        stage('List Workspace Files') {
+            steps {
+                bat 'dir'
+            }
+        }
+
+        stage('Display System Time') {
+            steps {
+                bat 'time /t'
+            }
+        }
+    }
+}
+```
+
+---
+
+## Version 3
+
+```groovy
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout Latest Commit') {
+            steps {
+                git 'https://github.com/your-username/your-repo.git'
+            }
+        }
+
+        stage('Create Log File') {
+            steps {
+                bat 'echo Build Started > buildlog.txt'
+            }
+        }
+
+        stage('Display Log File') {
+            steps {
+                bat 'type buildlog.txt'
+            }
+        }
+    }
+}
+```
+
+---
+
+## Version 4
+
+```groovy
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout Code') {
+            steps {
+                git 'https://github.com/your-username/your-repo.git'
+            }
+        }
+
+        stage('Append Build Number') {
+            steps {
+                bat 'echo Build Number: %BUILD_NUMBER% >> buildlog.txt'
+            }
+        }
+
+        stage('Display Updated Log') {
+            steps {
+                bat 'type buildlog.txt'
+            }
+        }
+    }
+}
+```
+
+---
+
+# Experiment 8: Parameterized Pipeline Execution
+
+## Version 1
+
+```groovy
+pipeline {
+    agent any
+
+    parameters {
+        string(name: 'PROJECT_NAME', defaultValue: 'DemoProject')
+    }
+
+    stages {
+
+        stage('Checkout Project') {
+            steps {
+                git 'https://github.com/your-username/your-repo.git'
+            }
+        }
+
+        stage('Display Parameter') {
+            steps {
+                echo "Project Name: ${params.PROJECT_NAME}"
+            }
+        }
+    }
+}
+```
+
+---
+
+## Version 2
+
+```groovy
+pipeline {
+    agent any
+
+    parameters {
+        string(name: 'BUILD_ID', defaultValue: '100')
+    }
+
+    stages {
+
+        stage('Checkout Code') {
+            steps {
+                git 'https://github.com/your-username/your-repo.git'
+            }
+        }
+
+        stage('Save Build ID') {
+            steps {
+                bat "echo ${params.BUILD_ID} > buildinfo.txt"
+            }
+        }
+    }
+}
+```
+
+---
+
+## Version 3
+
+```groovy
+pipeline {
+    agent any
+
+    parameters {
+        string(name: 'APP_NAME', defaultValue: 'MyApp')
+        string(name: 'VERSION', defaultValue: '1.0')
+    }
+
+    stages {
+
+        stage('Checkout Repository') {
+            steps {
+                git 'https://github.com/your-username/your-repo.git'
+            }
+        }
+
+        stage('Display Message') {
+            steps {
+                echo "Application: ${params.APP_NAME} Version: ${params.VERSION}"
+            }
+        }
+    }
+}
+```
+
+---
+
+## Version 4
+
+```groovy
+pipeline {
+    agent any
+
+    parameters {
+        string(name: 'APP_NAME', defaultValue: 'MyApp')
+        string(name: 'VERSION', defaultValue: '1.0')
+    }
+
+    stages {
+
+        stage('Checkout Code') {
+            steps {
+                git 'https://github.com/your-username/your-repo.git'
+            }
+        }
+
+        stage('Display Parameters') {
+            steps {
+                echo "App Name: ${params.APP_NAME}"
+                echo "Version: ${params.VERSION}"
+            }
+        }
+
+        stage('Save Parameters') {
+            steps {
+                bat "echo ${params.APP_NAME} ${params.VERSION} > parameters.txt"
+            }
+        }
+    }
+}
+```
+
+---
+
+# Experiment 9: Pipeline with Directory Operations
+
+## Version 1
+
+```groovy
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout Code') {
+            steps {
+                git 'https://github.com/your-username/your-repo.git'
+            }
+        }
+
+        stage('Create Folder') {
+            steps {
+                bat 'mkdir testfolder'
+            }
+        }
+
+        stage('Verify Folder') {
+            steps {
+                bat 'dir'
+            }
+        }
+    }
+}
+```
+
+---
+
+## Version 2
+
+```groovy
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout Repository') {
+            steps {
+                git 'https://github.com/your-username/your-repo.git'
+            }
+        }
+
+        stage('Create Files') {
+            steps {
+                bat 'echo File1 > testfolder\\file1.txt'
+                bat 'echo File2 > testfolder\\file2.txt'
+            }
+        }
+
+        stage('Display Files') {
+            steps {
+                bat 'dir testfolder'
+            }
+        }
+    }
+}
+```
+
+---
+
+## Version 3
+
+```groovy
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout Code') {
+            steps {
+                git 'https://github.com/your-username/your-repo.git'
+            }
+        }
+
+        stage('Copy File') {
+            steps {
+                bat 'copy README.md testfolder'
+            }
+        }
+
+        stage('Verify Copy') {
+            steps {
+                bat 'dir testfolder'
+            }
+        }
+    }
+}
+```
+
+---
+
+## Version 4
+
+```groovy
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout Code') {
+            steps {
+                git 'https://github.com/your-username/your-repo.git'
+            }
+        }
+
+        stage('Delete Folder') {
+            steps {
+                bat 'rmdir /s /q testfolder'
+            }
+        }
+
+        stage('Confirm Deletion') {
+            steps {
+                bat 'dir'
+            }
+        }
+    }
+}
+```
+
+---
+
+# Experiment 10: Pipeline with Build Metadata
+
+## Version 1
+
+```groovy
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout Project') {
+            steps {
+                git 'https://github.com/your-username/your-repo.git'
+            }
+        }
+
+        stage('Display Build Number') {
+            steps {
+                echo "Build Number: ${env.BUILD_NUMBER}"
+            }
+        }
+
+        stage('Display Job Name') {
+            steps {
+                echo "Job Name: ${env.JOB_NAME}"
+            }
+        }
+    }
+}
+```
+
+---
+
+## Version 2
+
+```groovy
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout Code') {
+            steps {
+                git 'https://github.com/your-username/your-repo.git'
+            }
+        }
+
+        stage('Node Name') {
+            steps {
+                echo "Node Name: ${env.NODE_NAME}"
+            }
+        }
+
+        stage('Workspace Path') {
+            steps {
+                echo "Workspace: ${env.WORKSPACE}"
+            }
+        }
+    }
+}
+```
+
+---
+
+## Version 3
+
+```groovy
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout Repository') {
+            steps {
+                git 'https://github.com/your-username/your-repo.git'
+            }
+        }
+
+        stage('Save Build Info') {
+            steps {
+                bat 'echo Build Number: %BUILD_NUMBER% > buildinfo.txt'
+                bat 'echo Job Name: %JOB_NAME% >> buildinfo.txt'
+            }
+        }
+
+        stage('Display File') {
+            steps {
+                bat 'type buildinfo.txt'
+            }
+        }
+    }
+}
+```
+
+---
+
+## Version 4
+
+```groovy
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout Code') {
+            steps {
+                git 'https://github.com/your-username/your-repo.git'
+            }
+        }
+
+        stage('Append Timestamp') {
+            steps {
+                bat 'echo Build Time: %DATE% %TIME% >> buildinfo.txt'
+            }
+        }
+
+        stage('Display File') {
+            steps {
+                bat 'type buildinfo.txt'
+            }
+        }
+    }
+}
+```
+
+---
+
+# Experiment 11: Pipeline Execution Messages and Status
+
+## Version 1
+
+```groovy
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout Project') {
+            steps {
+                git 'https://github.com/your-username/your-repo.git'
+            }
+        }
+
+        stage('Start Message') {
+            steps {
+                echo "Pipeline execution started"
+            }
+        }
+
+        stage('Completion Message') {
+            steps {
+                echo "Pipeline execution completed"
+            }
+        }
+    }
+}
+```
+
+---
+
+## Version 2
+
+```groovy
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout Repository') {
+            steps {
+                git 'https://github.com/your-username/your-repo.git'
+            }
+        }
+
+        stage('Processing Files') {
+            steps {
+                echo "Processing project files..."
+            }
+        }
+
+        stage('Processing Complete') {
+            steps {
+                echo "Processing completed"
+            }
+        }
+    }
+}
+```
+
+---
+
+## Version 3
+
+```groovy
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout Code') {
+            steps {
+                git 'https://github.com/your-username/your-repo.git'
+            }
+        }
+
+        stage('Create Status File') {
+            steps {
+                bat 'echo Build Successful > status.txt'
+            }
+        }
+    }
+}
+```
+
+---
+
+## Version 4
+
+```groovy
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout Repository') {
+            steps {
+                git 'https://github.com/your-username/your-repo.git'
+            }
+        }
+
+        stage('Append Status') {
+            steps {
+                bat 'echo Pipeline Execution Completed >> status.txt'
+            }
+        }
+
+        stage('Display Status') {
+            steps {
+                bat 'type status.txt'
+            }
+        }
+    }
+}
+```
+
+---
+
+✅ If you want, I can also give **full Jenkins lab record format for all 11 experiments**, including:
+
+* Aim
+* Tools Required
+* Procedure
+* Pipeline Script
+* Output
+* Result
+
+This is **very helpful for your M.Tech lab submission**.
